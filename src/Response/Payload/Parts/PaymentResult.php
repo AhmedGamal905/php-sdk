@@ -25,6 +25,10 @@ class PaymentResult
 
     // Only returned in the Webhook callback (IPN) flow, not in the Query API flow.
     public ?string $acquirer_ref = null; // "TRAN0001.6764066A.00033E57",
+    public ?string $acquirer_message = null; // "COMPLETED"
+    public ?string $acquirer_rrn = null; // "542109404325"
+    public ?string $issuer_ref = null; // "ISSUER-REF-1234"
+    public ?string $acquirer_order = null; // "2354424445996588104006"
     public ?string $cvv_result = null; // " ",
     public ?string $avs_result = null; // " ",
 

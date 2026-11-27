@@ -13,4 +13,6 @@ class PaymentInfo
     public ?string $payment_description = null; // "4111 11## #### 1111",
     public ?int $expiryMonth = null; // 11,
     public ?int $expiryYear = null; // 2033
+    public ?string $issuerCountry = null; // "AE"
+    public ?string $issuerName = null; // "Emirates Islamic Bank PJSC"
 }
