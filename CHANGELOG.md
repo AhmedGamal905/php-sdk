@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Map issuer and acquirer fields in completed response payloads: `issuerCountry`, `issuerName`, `acquirer_message`, `acquirer_rrn`, `issuer_ref`, and `acquirer_order`.
+- Map provider-specific installment response fields for ValU, Aman, Souhoola, Forsa, and Halan V1.
+
+### Changed
+
+- Provider installment data is exposed through `Completed::$installment` as `installment: { provider, details }`. Use `getInstallment()?->getDetailsAs(ValU::class)` (or the matching provider class) to read details; the `installment` key is omitted when no provider data is present.
+
 ## [4.0.0] - 2026-09-02
 
 Hardening release following a full SDK audit. It closes several crashes on
