@@ -8,6 +8,7 @@ use Paytabs\Sdk\Enums\TranClass;
 use Paytabs\Sdk\Enums\TranStatus;
 use Paytabs\Sdk\Enums\TranType;
 use Paytabs\Sdk\Exceptions\UnknownResponseValueException;
+use Paytabs\Sdk\Response\Payload\Parts\InstallmentDetails;
 use Paytabs\Sdk\Response\Payload\Parts\ParentRequest;
 use Paytabs\Sdk\Response\Payload\Parts\PaymentInfo;
 use Paytabs\Sdk\Response\Payload\Parts\PaymentResult;
@@ -41,6 +42,9 @@ class Completed extends Payment
 
     // Only returned in the Webhook callback (IPN) flow, not in the Query API flow.
     public ?ThreeDSDetails $threeDSDetails = null;
+
+    // Intentionally uninitialized so it is omitted from the payload when absent.
+    public ?InstallmentDetails $installment;
 
     public ?string $token = null;
 
@@ -84,6 +88,23 @@ class Completed extends Payment
                 throw UnknownResponseValueException::forTranType($original_tran_type);
             }
         }
+    }
+
+    public function setInstallment(?InstallmentDetails $installment): void
+    {
+        if (null !== $installment) {
+            $this->installment = $installment;
+        }
+    }
+
+    public function hasInstallment(): bool
+    {
+        return isset($this->installment);
+    }
+
+    public function getInstallment(): ?InstallmentDetails
+    {
+        return $this->installment ?? null;
     }
 
     /**

@@ -6,6 +6,8 @@ namespace Paytabs\Sdk\Response\Payload\Payloads;
 
 use Paytabs\Sdk\Logger\ErrorLogLogger;
 use Paytabs\Sdk\Response\Payload\AbstractPayload;
+use Paytabs\Sdk\Response\Payload\Parts\InstallmentDetails;
+use Paytabs\Sdk\Response\Payload\Payloads\Payment\Completed;
 use Psr\Log\LoggerInterface;
 
 abstract class Paytabs extends AbstractPayload
@@ -52,7 +54,18 @@ abstract class Paytabs extends AbstractPayload
     public function getMapped(): static
     {
         try {
-            return self::jsonMapper()->map($this->getAsJson(), $this);
+            $raw = $this->getAsJson();
+            $mapped = self::jsonMapper()->map($raw, $this);
+
+            if ($mapped instanceof Completed) {
+                $installment = InstallmentDetails::fromRawPayload($raw, self::jsonMapper());
+
+                if (null !== $installment) {
+                    $mapped->setInstallment($installment);
+                }
+            }
+
+            return $mapped;
         } catch (\JsonMapper_Exception $th) {
             throw new \InvalidArgumentException('Failed to map payload', 0, $th);
         } catch (\Throwable $th) {
